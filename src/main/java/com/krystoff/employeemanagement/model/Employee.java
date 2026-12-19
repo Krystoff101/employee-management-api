@@ -20,6 +20,9 @@ public class Employee {
     private BigDecimal salary;
     private LocalDate hireDate;
 
+    protected  Employee() {
+
+    }
     public Employee(String name, String email, String department, BigDecimal salary, LocalDate hireDate) {
         this.name = name;
         this.email = email;
