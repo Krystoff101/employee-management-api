@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/employees")
 public class EmployeeController {
@@ -22,5 +24,10 @@ public class EmployeeController {
     public ResponseEntity<EmployeeResponse>createEmployee(@Valid @RequestBody EmployeeRequest employeeRequest){
         EmployeeResponse created = employeeService.create(employeeRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<EmployeeResponse>> getAllEmployees(){
+        return ResponseEntity.ok(employeeService.findAll());
     }
 }

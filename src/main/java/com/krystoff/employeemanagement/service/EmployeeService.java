@@ -6,6 +6,9 @@ import com.krystoff.employeemanagement.model.Employee;
 import com.krystoff.employeemanagement.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
+
 @Service
 public class EmployeeService {
 
@@ -23,5 +26,9 @@ public class EmployeeService {
         );
         Employee savedEmployee = employeeRepository.save(employee);
         return EmployeeResponse.from(savedEmployee);
+    }
+
+    public List<EmployeeResponse> findAll() {
+        return employeeRepository.findAll().stream().map(EmployeeResponse::from).toList();
     }
 }
