@@ -12,6 +12,7 @@ public class EmployeeRequest {
     private String email;
     @NotBlank(message = "Department cannot be blank")
     private String  department;
+    @NotNull(message = "Salary is required")
     @DecimalMin(value = "0.0", inclusive = false, message = "Salary must be greater than 0")
     private BigDecimal salary;
     @NotNull(message = "Hire date is required")
