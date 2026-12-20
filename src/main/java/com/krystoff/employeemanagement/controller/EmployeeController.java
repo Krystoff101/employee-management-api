@@ -30,4 +30,20 @@ public class EmployeeController {
     public ResponseEntity<List<EmployeeResponse>> getAllEmployees(){
         return ResponseEntity.ok(employeeService.findAll());
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<EmployeeResponse> updateEmployee(@PathVariable Long id, @Valid @RequestBody EmployeeRequest employeeRequest){
+        return ResponseEntity.ok(employeeService.update(id, employeeRequest));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteEmployee(@PathVariable Long id){
+        employeeService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<EmployeeResponse> getEmployee(@PathVariable Long id){
+        return ResponseEntity.ok(employeeService.findById(id));
+    }
 }
