@@ -54,7 +54,7 @@ public class EmployeeService {
     public EmployeeResponse findById(Long id) {
         Employee employee = employeeRepository.findById(id).orElseThrow(()-> new EmployeeNotFoundException("Employee not found with id " + id));
             return EmployeeResponse.from(employee);
-        }
+    }
 }
 
 

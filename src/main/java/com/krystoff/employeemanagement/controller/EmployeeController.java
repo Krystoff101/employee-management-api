@@ -43,7 +43,8 @@ public class EmployeeController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<EmployeeResponse> getEmployee(@PathVariable Long id){
+    public ResponseEntity<EmployeeResponse>getEmployeeById(@PathVariable Long id){
         return ResponseEntity.ok(employeeService.findById(id));
     }
+
 }
