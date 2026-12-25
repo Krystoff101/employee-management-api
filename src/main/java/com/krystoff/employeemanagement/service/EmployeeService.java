@@ -17,6 +17,7 @@ public class EmployeeService {
     public EmployeeService(EmployeeRepository employeeRepository) {
         this.employeeRepository = employeeRepository;
     }
+
     public EmployeeResponse create(EmployeeRequest employeeRequest) {
         Employee employee = new Employee(
                 employeeRequest.getName().trim(),
@@ -55,6 +56,7 @@ public class EmployeeService {
         Employee employee = employeeRepository.findById(id).orElseThrow(()-> new EmployeeNotFoundException("Employee not found with id " + id));
             return EmployeeResponse.from(employee);
     }
+
 }
 
 
