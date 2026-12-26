@@ -14,7 +14,7 @@ import java.util.List;
 @RequestMapping("/api/v1/employees")
 public class EmployeeController {
 
-    public EmployeeService  employeeService;
+    private EmployeeService  employeeService;
     public EmployeeController(EmployeeService employeeService)
     {
         this.employeeService = employeeService;
