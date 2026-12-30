@@ -1,6 +1,7 @@
 package com.krystoff.employeemanagement.controller;
 
 
+import com.krystoff.employeemanagement.config.SecurityConfig;
 import com.krystoff.employeemanagement.dto.EmployeeRequest;
 import com.krystoff.employeemanagement.dto.EmployeeResponse;
 
@@ -8,12 +9,16 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import com.krystoff.employeemanagement.exception.EmployeeNotFoundException;
+import com.krystoff.employeemanagement.security.CustomUserDetailsService;
 import com.krystoff.employeemanagement.service.EmployeeService;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
@@ -27,6 +32,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(EmployeeController.class)
+@Import(SecurityConfig.class)
+@ActiveProfiles("test")
+@WithMockUser(roles = "ADMIN")
 public class EmployeeControllerTest {
 
     @Autowired
@@ -35,6 +43,22 @@ public class EmployeeControllerTest {
     private ObjectMapper objectMapper;
     @MockitoBean
     private EmployeeService service;
+
+    @MockitoBean
+    private CustomUserDetailsService customUserDetailsService;
+
+
+    @Test
+    @Tag("delete")
+    @WithMockUser(roles = "USER")
+    void shouldRejectDeleteEmployeeForUser()throws Exception{
+
+        mockMvc.perform(delete("/api/v1/employees/1"))
+                .andExpect(status().isForbidden());
+
+        verify(service, never()).delete(anyLong());
+
+    }
 
     @Test
     @Tag("get")
